@@ -1,5 +1,12 @@
 # EarthLab Status
 
+## Portfolio demo
+
+The home page opens directly into the area chooser or a short, portable 3D study.
+The [Texas Medical Center demo](https://tidalbyte.vercel.app/demo/index.html) replays four saved AquaGrid stages
+and shows a modeled hospital route changing from 1.57 km to 2.61 km. The [handoff](docs/handoffs/portfolio-demo.md)
+covers embedding, regenerating the data and checking the demo on desktop and touch screens.
+
 ## Storm paths and local infrastructure planning
 
 All five Houston simulators accept a storm origin, up to seven additional waypoints and a rainfall radius. **Impact & routing** ranks nearby areas and named streets and compares drainage or pumping projects under agency budgets and crew limits. The selected event, vehicle and hospital drive the comparison. Open the [hosted area chooser](https://tidalbyte.vercel.app/#/simulate). See the [scenario walkthrough](simulator/README.md#compare-infrastructure-improvements-under-an-event) and [verification and model limits](docs/handoffs/storm-footprints.md).

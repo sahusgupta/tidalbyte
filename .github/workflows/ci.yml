@@ -29,6 +29,11 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      - run: npm ci --prefix simulator/qa
+      - name: Exercise the portable demo inside a portfolio iframe
+        run: node simulator/qa/verify-portfolio-demo.mjs
+        env:
+          QA_CHROME_PATH: /usr/bin/google-chrome
   simulator:
     runs-on: ubuntu-latest
     defaults:
