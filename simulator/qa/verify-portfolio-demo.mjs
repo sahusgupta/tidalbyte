@@ -50,10 +50,11 @@ try {
     await frame.getByText('1.57 km to the ER', { exact: true }).waitFor()
     assert.match(await frame.locator('#full').getAttribute('href'), /#\/zone\/medical-center-brays$/)
     assert.equal(await frame.locator('#full').getAttribute('target'), '_blank')
-    const fits = await frame.locator('html').evaluate(el => ({
-      width: el.scrollWidth <= innerWidth + 1, height: el.scrollHeight <= innerHeight + 1,
+    const size = await frame.locator('html').evaluate(el => ({
+      width: el.scrollWidth, height: el.scrollHeight, viewport: [innerWidth, innerHeight],
     }))
-    assert.deepEqual(fits, { width: true, height: true }, 'All controls should fit the recommended iframe')
+    assert.ok(size.width <= size.viewport[0] + 1 && size.height <= size.viewport[1] + 1,
+      'All controls should fit the recommended iframe: ' + JSON.stringify(size))
     const canvas = frame.locator('canvas')
     const image = async () => {
       await canvas.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
