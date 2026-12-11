@@ -22,4 +22,7 @@ jobs:
       - run: curl -fsS --retry 2 "$QA_AQUAGRID_URL/readyz"
       - run: node simulator/qa/verify-storm-tracks.mjs
       - run: npm ci --prefix simulator/qa
+      - run: node simulator/qa/verify-portfolio-demo.mjs
+        env:
+          QA_DEMO_URL: https://tidalbyte.vercel.app/demo/index.html
       - run: node simulator/qa/verify-storm-planning.mjs

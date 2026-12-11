@@ -1,8 +1,12 @@
-# EarthLab
+# Flüd
 
-EarthLab opens on a guided introduction to Houston. Choose an area to explore
+Flüd opens on a map of Houston. Choose an area to explore
 modeled flood depths on roads and 3D buildings, play a storm, or trace a
 hypothetical route to a hospital. All five areas use the AquaGrid simulator.
+
+For a quick introduction, [play the interactive 3D demo](https://tidalbyte.vercel.app/demo/index.html).
+Rotate the Texas Medical Center and advance the storm to see the ambulance route change.
+The [portfolio embed and self-hosting instructions](docs/handoffs/portfolio-demo.md) include a copyable iframe.
 
 ## Run locally
 
@@ -40,8 +44,8 @@ Python environment. Alternatively, point to a hosted AquaGrid map using
 pnpm dev
 ```
 
-Open [EarthLab](http://127.0.0.1:5173/), follow **Explore Houston**, and select
-**Open EarthLab** to choose an area. You can also go directly to the
+Open [Flüd](http://127.0.0.1:5173/) and select **Open simulator** to choose an area.
+You can also go directly to the
 [five-area chooser](http://127.0.0.1:5173/#/simulate).
 `pnpm dev` and `pnpm dev:integrated` run the same local stack.
 

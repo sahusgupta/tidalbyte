@@ -3,5 +3,8 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm build",
   "outputDirectory": "apps/web/dist",
-  "rewrites": [{ "source": "/((?!assets/|cesium/).*)", "destination": "/index.html" }]
+  "redirects": [{ "source": "/demo", "destination": "/demo/index.html", "permanent": false }],
+  "rewrites": [
+    { "source": "/((?!assets/|cesium/|demo/).*)", "destination": "/index.html" }
+  ]
 }

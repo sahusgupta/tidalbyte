@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e8">
+  <meta name="description" content="Play a Houston storm and see how flooded streets change a modeled ambulance route in Flüd’s interactive 3D study.">
+  <title>The road to the ER · Flüd</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./demo.css">
+  <script type="module" src="./player.js"></script>
+</head>
+<body>
+  <main class="study">
+    <header>
+      <div class="signature"><strong>Flüd</strong><span id="place">Texas Medical Center</span></div>
+      <a id="full" href="https://tidalbyte.vercel.app/#/simulate" target="_blank" rel="noopener">Full simulator <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="exhibit">
+      <section class="story" aria-labelledby="title">
+        <h1 id="title">The road to the ER<span>.</span></h1>
+        <p class="intro">Follow an ambulance route as a modeled storm moves through Houston.</p>
+        <div class="reading" role="status" aria-live="polite" aria-atomic="true">
+          <strong id="condition">Loading the study…</strong>
+          <span id="distance"></span>
+        </div>
+      </section>
+      <figure>
+        <canvas aria-label="Rotatable 3D model of Houston streets, buildings, floodwater and the route to the emergency room." role="img"></canvas>
+        <figcaption><span class="legend"><i class="route-key"></i>Route to ER</span><span class="legend"><i class="water-key"></i>Floodwater</span></figcaption>
+        <div class="orbit" role="group" aria-label="Rotate model">
+          <button id="left" type="button" aria-label="Rotate left" title="Rotate left" disabled>↶</button>
+          <button id="right" type="button" aria-label="Rotate right" title="Rotate right" disabled>↷</button>
+        </div>
+      </figure>
+    </div>
+    <div class="transport" role="group" aria-label="Storm playback">
+      <button type="button" class="play" id="play" disabled><span aria-hidden="true" class="play-icon"></span><span id="play-label">Play storm</span></button>
+      <div class="scrubber">
+        <label for="stage">Storm progression</label><output id="stage-label" for="stage"></output>
+        <input id="stage" type="range" min="0" max="1" step="1" value="0" disabled>
+      </div>
+    </div>
+    <footer><span>Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">Overture</a></span><button type="button" id="notes-button">Model notes</button></footer>
+    <noscript><p>Enable JavaScript to play this 3D study, or follow the full simulator link above.</p></noscript>
+  </main>
+  <dialog aria-labelledby="notes-title">
+    <form method="dialog"><button aria-label="Close model notes" autofocus>Close</button></form>
+    <h2 id="notes-title">About this study</h2>
+    <div id="notes">
+      <p>These are saved AquaGrid simulations of a hypothetical six-hour storm over the Texas Medical Center. As rain moves along the track, Flüd estimates water depth on each road and finds a passable ambulance route to the Red Duke Trauma Institute.</p>
+      <p>The model shows a few blocks around the hospital. Distances include the full trip from the same starting point. Building forms and street widths are simplified.</p>
+      <p>Overture street and building data include OpenStreetMap, TomTom, Microsoft ML Buildings and USGS lidar. The adapted map data are available under <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>. Facility locations come from Overture Places. Terrain comes from USGS 3DEP.</p>
+      <p>This is a planning example. Road and hospital conditions are hypothetical.</p>
+    </div>
+  </dialog>
+</body>
+</html>

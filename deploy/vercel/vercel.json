@@ -2,6 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "outputDirectory": "public",
+  "redirects": [{ "source": "/demo", "destination": "/demo/index.html", "permanent": false }],
   "functions": {
     "api/index.py": {
       "maxDuration": 120,
